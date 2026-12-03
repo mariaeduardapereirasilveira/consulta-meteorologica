@@ -1,0 +1,73 @@
+/* ========================================
+   13. TOAST
+======================================== */
+
+.toast-container {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    width: min(360px, calc(100% - 48px));
+
+    z-index: 1000;
+}
+
+.toast {
+    --toast-color: #b8d9f5;
+
+    padding: 18px 20px;
+
+    background: rgba(35, 50, 65, 0.85);
+
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+
+    border: 1px solid var(--glass-border);
+    border-left: 4px solid var(--toast-color);
+    border-radius: var(--radius-md);
+
+    color: #ffffff;
+    font-size: 0.9rem;
+
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+
+    animation: toast-enter 0.3s ease;
+}
+
+.toast-success {
+    --toast-color: #b7ddb6;
+}
+
+.toast-warning {
+    --toast-color: #f4d28d;
+}
+
+.toast-error {
+    --toast-color: #f2b5b5;
+}
+
+.toast-info {
+    --toast-color: #b8d9f5;
+}
+
+@keyframes toast-enter {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .toast {
+        animation: none;
+    }
+}
