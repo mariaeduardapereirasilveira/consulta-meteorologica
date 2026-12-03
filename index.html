@@ -1,0 +1,263 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Consulte o clima e acompanhe a previsão do tempo com o Nimbo.">
+
+    <title>Nimbo — Seu tempo, seu mundo</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script type="module" src="js/main.js"></script>
+</head>
+
+<body data-weather="sunny">
+
+    <header class="header container">
+
+        <a href="index.html" class="logo">
+            nimbo<span>.</span>
+        </a>
+
+        <div class="search-container">
+
+            <form id="search-form" class="search-form">
+
+                <input
+                    type="search"
+                    id="city-input"
+                    name="city"
+                    placeholder="Pesquise uma cidade..."
+                    aria-label="Nome da cidade"
+                    autocomplete="off"
+                    required
+                >
+
+                <button type="submit" class="search-button">
+                    Buscar
+                </button>
+
+            </form>
+
+            <ul id="search-results" class="search-results" hidden>
+            </ul>
+
+        </div>
+
+        <a href="#favorites-panel" class="header-link">
+            ☆ Favoritos
+        </a>
+
+    </header>
+
+    <main class="container">
+
+        <div class="page-intro">
+            <span class="eyebrow">SEU TEMPO, SEU MUNDO.</span>
+            <h1>O céu de hoje.</h1>
+            <p>Descubra o que o tempo reserva para você.</p>
+        </div>
+
+        <div id="status-message" class="status-message"
+             role="status" aria-live="polite">
+            Pesquise uma cidade para consultar a previsão.
+        </div>
+
+        <div class="dashboard">
+
+            <!-- CONDIÇÕES ATUAIS -->
+
+            <section class="glass-card current-weather"
+                     aria-labelledby="current-title">
+
+                <div class="section-header">
+
+                    <div>
+                        <span class="eyebrow" id="current-title">
+                            CONDIÇÕES ATUAIS
+                        </span>
+
+                        <h2 id="city-name">Escolha uma cidade</h2>
+
+                        <p id="city-location" class="muted">
+                            Nenhuma localidade selecionada
+                        </p>
+                    </div>
+
+                    <button type="button"
+                            id="refresh-button"
+                            class="icon-button"
+                            aria-label="Atualizar previsão"
+                            title="Atualizar previsão"
+                            disabled>
+                        ↻
+                    </button>
+
+                </div>
+
+                <div class="weather-main">
+
+                    <div class="temperature" id="temperature">
+                        —
+                    </div>
+
+                    <div class="weather-description">
+
+                        <span id="weather-icon"
+                              class="weather-icon"
+                              aria-hidden="true">
+                            ☁
+                        </span>
+
+                        <p id="weather-condition">
+                            Aguardando consulta
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="weather-details">
+
+                    <div class="weather-detail">
+                        <span class="detail-label">Umidade</span>
+                        <strong id="humidity">—</strong>
+                    </div>
+
+                    <div class="weather-detail">
+                        <span class="detail-label">Vento</span>
+                        <strong id="wind-speed">—</strong>
+                    </div>
+
+                    <div class="weather-detail">
+                        <span class="detail-label">Sensação térmica</span>
+                        <strong id="apparent-temperature">—</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- CIDADES FAVORITAS -->
+
+            <aside class="glass-card favorites-panel"
+                   id="favorites-panel"
+                   aria-labelledby="favorites-title">
+
+                <div class="section-header">
+                    <h2 id="favorites-title">Minhas cidades</h2>
+                    <span aria-hidden="true">☆</span>
+                </div>
+
+                <p class="muted">
+                    O clima dos seus lugares favoritos.
+                </p>
+
+                <ul id="favorites-list" class="favorites-list">
+                </ul>
+
+                <p id="favorites-empty" class="empty-state">
+                    Você ainda não possui cidades favoritas.
+                </p>
+
+                <button type="button"
+                        id="add-favorite-button"
+                        class="secondary-button"
+                        disabled>
+                    + Salvar cidade atual
+                </button>
+
+            </aside>
+
+            <!-- PREVISÃO DIÁRIA -->
+
+            <section class="glass-card forecast-panel"
+                     aria-labelledby="forecast-title">
+
+                <div class="section-header">
+                    <div>
+                        <h2 id="forecast-title">Os próximos 5 dias</h2>
+                        <p class="muted">
+                            Planeje seus dias com antecedência.
+                        </p>
+                    </div>
+                </div>
+
+                <div id="forecast-list" class="forecast-list">
+                </div>
+
+                <p id="forecast-empty" class="empty-state">
+                    Selecione uma cidade para visualizar a previsão.
+                </p>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <footer class="footer container">
+
+        <p>Nimbo — Seu tempo, seu mundo.</p>
+
+        <p>
+            Dados meteorológicos:
+            <a href="https://open-meteo.com/"
+               target="_blank"
+               rel="noopener noreferrer">
+                Open-Meteo
+            </a>
+        </p>
+
+    </footer>
+
+    <!-- MODELO DE CARTÃO DE PREVISÃO -->
+
+    <template id="forecast-template">
+
+        <article class="forecast-card">
+
+            <h3 class="forecast-day"></h3>
+
+            <span class="forecast-icon"
+                  aria-hidden="true"></span>
+
+            <p class="forecast-condition"></p>
+
+            <div class="forecast-temperatures">
+                <strong class="forecast-max"></strong>
+                <span class="forecast-min"></span>
+            </div>
+
+            <p class="forecast-rain"></p>
+
+        </article>
+
+    </template>
+
+    <!-- MODELO DE CIDADE FAVORITA -->
+
+    <template id="favorite-template">
+
+        <li class="favorite-card">
+
+            <button type="button" class="favorite-location">
+                <strong class="favorite-name"></strong>
+                <span class="favorite-country"></span>
+            </button>
+
+            <button type="button"
+                    class="remove-favorite icon-button"
+                    aria-label="Remover cidade dos favoritos">
+                ×
+            </button>
+
+        </li>
+
+    </template>
+
+</body>
+</html>
